@@ -284,7 +284,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <p>Now booking events from January 2027. Tell us about yours and we'll get back to you as soon as possible.</p>
 <p class="email">Or email <a href="mailto:smile@fotomame.com">smile@fotomame.com</a></p>
 </div>
-<form action="https://formsubmit.co/smile@fotomame.com" method="POST">
+<form id="quote-form" action="https://formsubmit.co/smile@fotomame.com" method="POST">
 <input type="hidden" name="_subject" value="New FotoMáme inquiry">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
@@ -319,5 +319,22 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 </div>
 <p class="wrap copy">© 2026 FotoMáme</p>
 </footer>
+<script>
+{
+const form = document.getElementById('quote-form');
+if (form) {
+  form.addEventListener('submit', () => {
+    const val = (n) => (form.elements[n] && form.elements[n].value ? form.elements[n].value.trim() : '');
+    const parts = [val('name') || 'Website visitor', val('event_type')];
+    const d = val('event_date');
+    if (d) {
+      const dt = new Date(d + 'T12:00:00');
+      if (!isNaN(dt)) parts.push(dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
+    }
+    form.elements['_subject'].value = 'New FotoMáme inquiry: ' + parts.filter(Boolean).join(' · ');
+  });
+}
+}
+</script>
 </body>
 </html>
