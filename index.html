@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"FotoMáme","description":"Mobile photobooth in a vintage Japanese kei van","url":"https://fotomame.com/","email":"smile@fotomame.com","image":"https://fotomame.com/assets/og-image.jpg","areaServed":{"@type":"City","name":"Los Angeles"},"address":{"@type":"PostalAddress","addressLocality":"Glendale","addressRegion":"CA","addressCountry":"US"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"FotoMáme","description":"Mobile photobooth in a vintage Japanese kei van","url":"https://fotomame.com/","email":"smile@fotomame.com","image":"https://fotomame.com/assets/og-image.jpg","areaServed":{"@type":"City","name":"Los Angeles"},"sameAs":["https://www.instagram.com/heyfotomame/"],"address":{"@type":"PostalAddress","addressLocality":"Glendale","addressRegion":"CA","addressCountry":"US"}}
 </script>
 <style>
 :root{--paper:#E2DDD2;--paper-2:#EBE3D2;--ink:#191919;--red:#D23028;--red-text:#B5261F;--white:#FFFFFF;--red-soft:#F06A5F;--muted:#4A4642;--muted-on-ink:#B8B2A6;--light:#F4F1EA}
@@ -51,8 +51,11 @@ a{color:var(--ink)}a:hover{color:var(--red-text)}
 .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-stretch:115%}
 .nav-links a{text-decoration:none}
 .nav-links .btn{padding:12px 18px;letter-spacing:.14em}
-@media (max-width:820px){.nav-links a:not(.btn){display:none}}
-@media (max-width:420px){.nav{column-gap:12px}.site-header .brand{gap:8px}.brand .word{height:17px;width:auto}.brand .mark{height:28px;width:auto}.nav-links .btn{padding:10px 14px;letter-spacing:.1em}.hero .hero-copy .kicker{font-size:13px;letter-spacing:.14em;font-stretch:110%}}
+@media (max-width:1180px){.nav-links .nav-more{display:none}}
+@media (max-width:900px){.nav-links a:not(.btn):not(.nav-ig){display:none}}
+@media (max-width:600px){.nav-links .nav-ig{display:none}}
+@media (max-width:440px){.nav{column-gap:12px}.site-header .brand{gap:8px}.brand .word{height:17px;width:auto}.brand .mark{height:28px;width:auto}.nav-links .btn{padding:10px 14px;letter-spacing:.1em}.hero .hero-copy .kicker{font-size:13px;letter-spacing:.14em;font-stretch:110%}}
+@media (max-width:359px){.site-header .brand .mark{height:22px}.site-header .brand .word{height:15px}.nav-links .btn{padding:10px 10px;letter-spacing:.04em}}
 /* hero */
 .hero{padding-top:clamp(28px,5vw,64px)}
 .hero-word{width:100%;height:auto}
@@ -70,7 +73,7 @@ a{color:var(--ink)}a:hover{color:var(--red-text)}
 .hero-copy .kicker{margin:0;font-size:15px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-stretch:125%}
 .hero-copy h1{margin:0;font-size:clamp(32px,4.2vw,54px);line-height:1.04;font-weight:800;letter-spacing:-.01em}
 .hero-copy p{margin:0;max-width:34em}
-.now{font-size:14px;font-weight:700}
+.now{font-size:14px;font-weight:700}.now a{color:var(--red-text)}.now a:hover{color:var(--ink)}
 .credit{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .credit a{display:flex;align-items:center;gap:12px;text-decoration:none}
 .credit img{height:34px;width:auto}
@@ -153,8 +156,9 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <div class="nav-links">
 <a href="#how">How it works</a>
 <a href="#events">Events</a>
-<a href="#included">What's included</a>
-<a href="#faq">FAQ</a>
+<a class="nav-more" href="#included">What's included</a>
+<a class="nav-more" href="#faq">FAQ</a>
+<a class="nav-ig" href="https://www.instagram.com/heyfotomame/" target="_blank" rel="noopener">Instagram</a>
 <a class="btn btn-red" href="#book">Get a quote</a>
 </div>
 </nav>
@@ -172,7 +176,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <a class="btn btn-red" href="#book">Get a quote</a>
 <a class="btn btn-line" href="#how">How it works</a>
 </div>
-<p class="now">Now booking events from January 2027.</p>
+<p class="now">Now booking events from January 2027.<br>Follow along on Instagram: <a href="https://www.instagram.com/heyfotomame/" target="_blank" rel="noopener">@heyfotomame</a></p>
 <div class="credit">
 <a href="https://selfportraitproject.com" target="_blank" rel="noopener"><img src="assets/spp-mark.svg" alt="" width="26" height="34"><span>Powered by<br>Self Portrait Project</span></a>
 <span>Los Angeles, CA</span>
@@ -282,7 +286,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <div class="book-intro">
 <h2>Get a quote.</h2>
 <p>Now booking events from January 2027. Tell us about yours and we'll get back to you as soon as possible.</p>
-<p class="email">Or email <a href="mailto:smile@fotomame.com">smile@fotomame.com</a></p>
+<p class="email">Or email <a href="mailto:smile@fotomame.com">smile@fotomame.com</a>, or DM us on Instagram at <a href="https://www.instagram.com/heyfotomame/" target="_blank" rel="noopener">@heyfotomame</a>.</p>
 </div>
 <form id="quote-form" action="https://formsubmit.co/smile@fotomame.com" method="POST">
 <input type="hidden" name="_subject" value="New FotoMáme inquiry">
@@ -314,6 +318,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 </div>
 <div class="foot-links">
 <a href="mailto:smile@fotomame.com">smile@fotomame.com</a>
+<a href="https://www.instagram.com/heyfotomame/" target="_blank" rel="noopener">Instagram @heyfotomame</a>
 <a href="https://selfportraitproject.com" target="_blank" rel="noopener"><img src="assets/spp-mark.svg" alt="" width="17" height="22">Powered by Self Portrait Project</a>
 </div>
 </div>
