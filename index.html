@@ -105,6 +105,19 @@ a{color:var(--ink)}a:hover{color:var(--red-text)}
 .big{margin:0;font-size:clamp(32px,3.6vw,46px);font-weight:800;line-height:1}
 .price p{margin:0}
 .price .btn{margin-top:auto;align-self:flex-start}
+/* we fit inside */
+.fit-intro{margin:0 0 clamp(24px,3vw,36px);max-width:40em;font-size:clamp(18px,1.6vw,20px)}
+.fit-wide{flex:1 1 100%;margin:0;background:var(--paper-2)!important;padding:clamp(16px,3vw,40px) clamp(12px,2vw,32px) clamp(14px,2vw,24px)}
+.fit-wide img{width:100%;height:auto}
+.fit-wide figcaption{margin-top:clamp(8px,1.5vw,16px);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.fit-copy{flex:1 1 300px;padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+.fit-copy p{margin:0}
+.fit-copy .big{margin-top:6px}
+.fit-copy .unit{display:block;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-stretch:115%}
+.fit-copy .zoom{margin-top:auto;padding-top:8px;font-size:15px;font-weight:700}
+.fit-door{flex:1.5 1 420px;display:flex;align-items:center;background:var(--paper-2)!important;padding:clamp(12px,2vw,28px)}
+.fit-door img{width:100%;height:auto}
+.fit-note{margin:12px 0 0;font-size:13px;color:var(--muted)}
 /* venues + about */
 .band{border-top:4px solid var(--ink);border-bottom:2px solid var(--ink);padding:32px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 48px}
 .band>div{flex:1 1 520px}
@@ -219,6 +232,27 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 </div>
 </section>
 
+<section id="inside" class="wrap section">
+<p class="eyebrow">Indoors or out</p>
+<h2 class="h2">We fit inside.</h2>
+<p class="fit-intro muted">Our van can drive through most standard double doors, so the booth sets up right inside your venue: a ballroom, a gallery, a showroom floor.</p>
+<div class="frame">
+<figure class="fit-wide">
+<img src="assets/size-compare-1800.jpg" srcset="assets/size-compare-1000.jpg 1000w, assets/size-compare-1800.jpg 1800w" sizes="(max-width: 1240px) 92vw, 1140px" alt="Side view of the FotoMáme kei van, with its PHOTOS sign and red curtains, drawn in front of the faint, much larger outline of a full-size cargo van" width="1800" height="800" loading="lazy" decoding="async">
+<figcaption>Next to a full-size cargo van</figcaption>
+</figure>
+<div class="fit-copy">
+<h3 class="label">Will it fit?</h3>
+<p class="big">60″ × 74″</p>
+<p class="muted">Approximate width and height, with the mirrors folded and the PHOTOS sign off. Most standard double doors are about 72″ wide and 84″ high.</p>
+<p class="muted">Be sure to check your venue's door height and width for clearance.</p>
+<p class="zoom"><a href="assets/doorway-full.jpg" target="_blank" rel="noopener">View the full-size diagram</a></p>
+</div>
+<a class="fit-door" href="assets/doorway-full.jpg" target="_blank" rel="noopener" aria-label="View the full-size door clearance diagram"><img src="assets/doorway-1400.jpg" alt="Front view of the FotoMáme van rolling through open double doors. The van is labeled approximately 60 inches wide and 74 inches high; the doorway is labeled 72 inches wide and 84 inches high." width="1400" height="933" loading="lazy" decoding="async"></a>
+</div>
+<p class="fit-note">Approximate dimensions. Illustrations not to scale.</p>
+</section>
+
 <section id="included" class="wrap section">
 <p class="eyebrow">What's included</p>
 <h2 class="h2">The van shows up ready. You just send the guests.</h2>
@@ -273,7 +307,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <h2 class="h2">Good to know before you book.</h2>
 <dl class="faq">
 <div><dt>How much space does the van need?</dt><dd>Not much. It's a compact Japanese kei van, small enough to fit into a lot of spaces a regular vehicle can't.</dd></div>
-<div><dt>Can it go indoors?</dt><dd>Often, yes. If your venue has a double-wide door, the van can usually drive right in.</dd></div>
+<div><dt>Can it go indoors?</dt><dd>Often, yes. The van drives through most standard double doors. See the measurements under <a href="#inside">We fit inside</a>.</dd></div>
 <div><dt>Do you need power?</dt><dd>No. The van runs on its own power. For longer events, an outlet nearby is a plus.</dd></div>
 <div><dt>How far do you travel?</dt><dd>Anywhere in Los Angeles is included. Outside LA we add a travel fee, and for long trips the van travels by trailer.</dd></div>
 <div><dt>How do guests get their photos?</dt><dd>Scan the QR code in the van and the photos load right on your phone. We email them too, and the host gets every photo by email after the event.</dd></div>
