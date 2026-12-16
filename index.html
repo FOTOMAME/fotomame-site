@@ -126,6 +126,15 @@ a{color:var(--ink)}a:hover{color:var(--red-text)}
 .about{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-start}
 .about .h2{flex:1 1 320px;margin:0}
 .about p{flex:1.4 1 420px;margin:0;font-size:clamp(19px,1.8vw,23px);line-height:1.45}
+/* playlist */
+.fm{display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(24px,4vw,48px);border-top:4px solid var(--ink);border-bottom:2px solid var(--ink);padding:32px 0}
+.fm-cover{flex:0 0 clamp(150px,20vw,220px);display:block;border:2px solid var(--ink)}
+.fm-cover img{display:block;width:100%;height:auto}
+.fm-copy{flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.fm-copy .eyebrow{margin:0}
+.fm-copy h2{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:800}
+.fm-copy p{margin:0;max-width:34em}
+.fm-copy .btn{margin-top:6px}
 /* faq */
 .faq{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px 48px}
 .faq dt{font-weight:800;font-size:19px;margin-bottom:6px}
@@ -299,6 +308,18 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <div class="about">
 <h2 class="h2">Two friends, one tiny van.</h2>
 <p>FotoMáme was created by two friends and music partners, Dylan and Tiger, with the help of Andy Lin, founder of the <a href="https://selfportraitproject.com" target="_blank" rel="noopener">Self Portrait Project</a>. We build and run it out of Dylan's wood and fabrication shop in Glendale, CA.</p>
+</div>
+</section>
+
+<section id="playlist" class="wrap section">
+<div class="fm">
+<a class="fm-cover" href="https://open.spotify.com/playlist/35yAAIHTmFPNpNBszhksPY" target="_blank" rel="noopener" aria-label="FotoMáme FM on Spotify"><img src="assets/fotomame-fm-720.jpg" srcset="assets/fotomame-fm-400.jpg 400w, assets/fotomame-fm-720.jpg 720w" sizes="220px" alt="Playlist cover: the FotoMáme van with its PHOTOS sign parked by the ocean at sunset, under palm trees" width="720" height="720" loading="lazy" decoding="async"></a>
+<div class="fm-copy">
+<p class="eyebrow">Now playing</p>
+<h2>FotoMáme FM</h2>
+<p class="muted">The official FotoMáme playlist. Put it on while you plan your party.</p>
+<a class="btn btn-ink" href="https://open.spotify.com/playlist/35yAAIHTmFPNpNBszhksPY" target="_blank" rel="noopener">Listen on Spotify</a>
+</div>
 </div>
 </section>
 
