@@ -58,7 +58,7 @@ a{color:var(--ink)}a:hover{color:var(--red-text)}
 @media (max-width:359px){.site-header .brand .mark{height:22px}.site-header .brand .word{height:15px}.nav-links .btn{padding:10px 10px;letter-spacing:.04em}}
 /* hero */
 .hero{padding-top:clamp(28px,5vw,64px)}
-.hero-word{width:100%;height:auto}
+.hero-word{width:100%;aspect-ratio:1635.66/271.01}
 .hero .frame{margin-top:clamp(20px,3vw,40px)}
 .entry{margin:0 clamp(4px,1.5vw,24px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:8px 24px;border-top:2px solid var(--ink);padding-top:16px}
 .entry p{margin:0}
@@ -141,12 +141,12 @@ a{color:var(--ink)}a:hover{color:var(--red-text)}
 /* parallax (scroll-linked; off when the visitor asks for reduced motion) */
 .hero-word{position:relative;z-index:0}
 .hero .frame{position:relative;z-index:1}
-.hero-art{overflow:hidden}
-.hero-word .lt,.hero-art .van img,[data-speed],.ticker p,.disc,.road-van{will-change:transform}
+.hero-art{overflow:hidden;overflow:clip}
+.hero-word .lt,.hero-art .van img,.steps li,.ticker p,.disc,.road-van{will-change:transform,translate,rotate}
 @media (prefers-reduced-motion:reduce){.hero-art .van img,[data-speed]{transform:none!important;will-change:auto}}
 /* scroll moves */
-.hero-word{display:block;overflow:visible}
-.hero-word .lt{transform-box:fill-box;transform-origin:50% 100%}
+.hero-word{display:block}
+.hero-word .lt{position:absolute;overflow:visible;fill:#191919;transform-origin:50% 100%}
 .ticker{overflow:hidden;padding-top:clamp(40px,5vw,64px);font-weight:900;font-stretch:110%;text-transform:uppercase;font-size:clamp(26px,4.4vw,60px);line-height:1.12}
 .ticker p{margin:0;white-space:nowrap}
 .ticker .t1,.ticker .t3{color:var(--paper)}
@@ -168,6 +168,38 @@ background:radial-gradient(circle,var(--red) 0 30%,#111 30.5% 32%,transparent 32
 .fade{opacity:0;transform:translateY(18px)}
 .fade.in{opacity:1;transform:none;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+/* scroll-driven animations: the browser ties these straight to the scroll position (current Safari and Chrome).
+   Other browsers get the script fallback at the end of the page. */
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+.hero-word .lt{animation:sink linear both;animation-timeline:scroll(root);animation-range:0px 1000px}
+.hero-word .acc{animation-name:pop}
+@keyframes sink{to{translate:0 calc(var(--s) * 1000px)}}
+@keyframes pop{to{translate:50px calc(var(--s) * 1000px);rotate:40deg}}
+.hero-art .van img{animation:van-in linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+.hero-art .van.drive-in img{animation:none}
+@keyframes van-in{0%{translate:-60% 0}20%{translate:-40% -2px}40%{translate:-22% 0}60%{translate:-10% -1.5px}80%{translate:-3% 0}100%{translate:0 0}}
+@media (min-width:720px){
+.steps li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+.steps li:nth-child(2){--rise:24px}.steps li:nth-child(3){--rise:48px}.steps li:nth-child(4){--rise:72px}
+@keyframes rise{from{translate:0 var(--rise,0px)}to{translate:0 0}}
+}
+.events{view-timeline:--ev block}
+.ticker p{animation:tick-l linear both;animation-timeline:--ev;animation-range:cover 0% cover 100%}
+.ticker .t2{animation-name:tick-r}
+.ticker .t3{animation-name:tick-l3}
+@keyframes tick-l{from{translate:0 0}to{translate:calc(-1 * min(900px, 70vw)) 0}}
+@keyframes tick-r{from{translate:calc(-1 * min(900px, 70vw)) 0}to{translate:0 0}}
+@keyframes tick-l3{from{translate:-240px 0}to{translate:calc(-240px - min(900px, 70vw)) 0}}
+.fm-art{view-timeline:--fm block}
+.disc{animation:disc-out linear both,disc-spin linear both;animation-timeline:--fm,scroll(root);animation-range:entry 0% cover 55%,normal}
+@keyframes disc-out{from{translate:0 0}to{translate:48% 0}}
+@keyframes disc-spin{from{rotate:0deg}to{rotate:2400deg}}
+.road{container-type:inline-size;view-timeline:--road block}
+.road-van{left:calc(50% - 36px);animation:road-in linear both;animation-timeline:--road;animation-range:entry 0% cover 55%}
+@keyframes road-in{0%{translate:calc(36px - 50cqw) 0}20%{translate:calc((36px - 50cqw) * .64) -1px}40%{translate:calc((36px - 50cqw) * .36) 0}60%{translate:calc((36px - 50cqw) * .16) -1px}80%{translate:calc((36px - 50cqw) * .04) 0}100%{translate:0 0}}
+}
+}
 /* faq */
 .faq{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px 48px}
 .faq dt{font-weight:800;font-size:19px;margin-bottom:6px}
@@ -221,7 +253,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 
 <main id="main">
 <section id="top" class="wrap hero">
-<svg class="hero-word" viewBox="316.92 -4 1635.66 271.01" width="848" height="141" role="img" aria-label="FotoMáme"><title>FotoMáme</title><g fill="#191919"><path class="lt" data-s="0.22" d="M329.35,53.83h95.7c4.66,0,8.43,3.77,8.43,8.43v30.7c0,4.66-3.77,8.43-8.43,8.43h-45.64c-4.66,0-8.43,3.77-8.43,8.43v19.75c0,4.65,3.77,8.43,8.43,8.43h39.91c4.66,0,8.44,3.77,8.44,8.43v25.72c0,4.66-3.78,8.43-8.44,8.43h-39.91c-4.66,0-8.43,3.78-8.43,8.43v61.83c0,4.66-3.78,8.43-8.43,8.43h-33.2c-4.65,0-8.43-3.77-8.43-8.43V62.26C320.92,57.6,324.7,53.83,329.35,53.83Z"/><path class="lt" data-s="0.40" d="M548.94,263.01c-62.01,0-106.59-49.56-106.59-106.58s44.58-106.34,106.59-106.34,106.33,49.56,106.33,106.34S610.7,263.01,548.94,263.01Z"/><path class="lt" data-s="0.28" d="M686.19,101.39h-24.23c-4.66,0-8.43-3.77-8.43-8.43v-30.7c0-4.66,3.77-8.43,8.43-8.43h115.62c4.66,0,8.43,3.77,8.43,8.43v30.7c0,4.66-3.77,8.43-8.43,8.43h-24.47c-4.66,0-8.44,3.77-8.44,8.43v141.02c0,4.66-3.77,8.43-8.43,8.43h-33.19c-4.66,0-8.43-3.77-8.43-8.43V109.82C694.62,105.16,690.84,101.39,686.19,101.39Z"/><path class="lt" data-s="0.46" d="M889.28,263.01c-62.01,0-106.58-49.56-106.58-106.58s44.57-106.34,106.58-106.34,106.34,49.56,106.34,106.34S951.04,263.01,889.28,263.01Z"/><path class="lt" data-s="0.32" d="M1024.26,54.83h52.05c3.5,0,6.62,2.16,7.85,5.43l42.16,112.22c2.72,7.26,13.01,7.24,15.7-.04l41.53-112.14c1.22-3.29,4.35-5.47,7.86-5.47h51.53c4.63,0,8.38,3.75,8.38,8.38v187.42c0,4.63-3.75,8.38-8.38,8.38h-33.11c-4.63,0-8.38-3.75-8.38-8.38v-65.52c0-9.31-12.91-11.68-16.21-2.97l-27.14,71.47c-1.23,3.25-4.35,5.4-7.83,5.4h-32.84c-3.49,0-6.61-2.15-7.84-5.41l-27.63-72.88c-3.3-8.71-16.22-6.34-16.22,2.97v66.94c0,4.63-3.75,8.38-8.38,8.38h-33.1c-4.63,0-8.38-3.75-8.38-8.38V63.21C1015.88,58.58,1019.63,54.83,1024.26,54.83Z"/><path class="lt" data-s="0.52" d="M1271.79,248.02l70.4-193.13h45.75c3.55,0,6.71,2.22,7.9,5.56l67.25,187.61c1.96,5.47-2.09,11.22-7.89,11.22h-33.2c-3.61,0-6.82-2.31-7.96-5.73l-7.95-23.86c-1.14-3.43-4.35-5.74-7.96-5.74h-60.21c-3.61,0-6.82,2.31-7.96,5.74l-7.95,23.86c-1.14,3.42-4.35,5.73-7.96,5.73h-34.37C1273.85,259.28,1269.79,253.49,1271.79,248.02Z"/><path class="lt" data-s="0.36" d="M1488.68,54.83h52.06c3.49,0,6.62,2.16,7.85,5.43l42.15,112.22c2.73,7.26,13.01,7.24,15.71-.04l41.53-112.14c1.21-3.29,4.35-5.47,7.85-5.47h51.54c4.62,0,8.38,3.75,8.38,8.38v187.42c0,4.63-3.76,8.38-8.38,8.38h-33.11c-4.63,0-8.38-3.75-8.38-8.38v-79.37c0-6.49-9-8.14-11.3-2.07l-32.05,84.42c-1.24,3.25-4.35,5.4-7.83,5.4h-32.85c-3.48,0-6.6-2.15-7.83-5.41l-32.55-85.85c-2.3-6.07-11.3-4.42-11.3,2.07v80.81c0,4.63-3.75,8.38-8.38,8.38h-33.11c-4.62,0-8.38-3.75-8.38-8.38V63.21C1480.3,58.58,1484.06,54.83,1488.68,54.83Z"/><path class="lt" data-s="0.44" d="M1842.57,50.66c-61.6,0-106.3,49.43-106.3,106.05s44.7,106.3,106.3,106.3c43.88,0,79.9-24.63,96.21-60.05,2.57-5.59-1.48-11.97-7.63-11.97h-36.96c-2.71,0-5.33,1.23-6.88,3.46-9.64,13.93-26.15,22.86-44.99,22.86-25.6,0-46.15-14.59-53.98-34.88-2.06-5.33,2.01-11.06,7.72-11.06h143.8c4.42,0,8.07-3.43,8.41-7.84C1952.9,103.38,1904.46,50.66,1842.57,50.66Z"/><path class="lt acc" data-s="-0.10" d="M1364.67,0h16.97c5.63,0,9.66,5.43,8.04,10.81l-7.61,25.2c-1.07,3.54-4.33,5.96-8.03,5.96h-25.31l-2.73-.25,10.63-35.72C1357.69,2.44,1360.96,0,1364.67,0Z"/></g></svg>
+<div class="hero-word" role="img" aria-label="FotoMáme"><svg class="lt" style="left:0.122%;top:20.601%;width:7.126%;height:77.281%;--s:0.22" viewBox="318.92 51.83 116.56 209.44" aria-hidden="true" focusable="false"><path d="M329.35,53.83h95.7c4.66,0,8.43,3.77,8.43,8.43v30.7c0,4.66-3.77,8.43-8.43,8.43h-45.64c-4.66,0-8.43,3.77-8.43,8.43v19.75c0,4.65,3.77,8.43,8.43,8.43h39.91c4.66,0,8.44,3.77,8.44,8.43v25.72c0,4.66-3.78,8.43-8.44,8.43h-39.91c-4.66,0-8.43,3.78-8.43,8.43v61.83c0,4.66-3.78,8.43-8.43,8.43h-33.2c-4.65,0-8.43-3.77-8.43-8.43V62.26C320.92,57.6,324.7,53.83,329.35,53.83Z"/></svg><svg class="lt" style="left:7.546%;top:19.221%;width:13.262%;height:80.041%;--s:0.40" viewBox="440.35 48.09 216.92 216.92" aria-hidden="true" focusable="false"><path d="M548.94,263.01c-62.01,0-106.59-49.56-106.59-106.58s44.58-106.34,106.59-106.34,106.33,49.56,106.33,106.34S610.7,263.01,548.94,263.01Z"/></svg><svg class="lt" style="left:20.457%;top:20.601%;width:8.344%;height:77.281%;--s:0.28" viewBox="651.53 51.83 136.48 209.44" aria-hidden="true" focusable="false"><path d="M686.19,101.39h-24.23c-4.66,0-8.43-3.77-8.43-8.43v-30.7c0-4.66,3.77-8.43,8.43-8.43h115.62c4.66,0,8.43,3.77,8.43,8.43v30.7c0,4.66-3.77,8.43-8.43,8.43h-24.47c-4.66,0-8.44,3.77-8.44,8.43v141.02c0,4.66-3.77,8.43-8.43,8.43h-33.19c-4.66,0-8.43-3.77-8.43-8.43V109.82C694.62,105.16,690.84,101.39,686.19,101.39Z"/></svg><svg class="lt" style="left:28.354%;top:19.221%;width:13.262%;height:80.041%;--s:0.46" viewBox="780.70 48.09 216.92 216.92" aria-hidden="true" focusable="false"><path d="M889.28,263.01c-62.01,0-106.58-49.56-106.58-106.58s44.57-106.34,106.58-106.34,106.34,49.56,106.34,106.34S951.04,263.01,889.28,263.01Z"/></svg><svg class="lt" style="left:42.610%;top:20.970%;width:14.639%;height:76.816%;--s:0.32" viewBox="1013.88 52.83 239.44 208.18" aria-hidden="true" focusable="false"><path d="M1024.26,54.83h52.05c3.5,0,6.62,2.16,7.85,5.43l42.16,112.22c2.72,7.26,13.01,7.24,15.7-.04l41.53-112.14c1.22-3.29,4.35-5.47,7.86-5.47h51.53c4.63,0,8.38,3.75,8.38,8.38v187.42c0,4.63-3.75,8.38-8.38,8.38h-33.11c-4.63,0-8.38-3.75-8.38-8.38v-65.52c0-9.31-12.91-11.68-16.21-2.97l-27.14,71.47c-1.23,3.25-4.35,5.4-7.83,5.4h-32.84c-3.49,0-6.61-2.15-7.84-5.41l-27.63-72.88c-3.3-8.71-16.22-6.34-16.22,2.97v66.94c0,4.63-3.75,8.38-8.38,8.38h-33.1c-4.63,0-8.38-3.75-8.38-8.38V63.21C1015.88,58.58,1019.63,54.83,1024.26,54.83Z"/></svg><svg class="lt" style="left:58.224%;top:20.992%;width:12.002%;height:76.894%;--s:0.52" viewBox="1269.27 52.89 196.32 208.39" aria-hidden="true" focusable="false"><path d="M1271.79,248.02l70.4-193.13h45.75c3.55,0,6.71,2.22,7.9,5.56l67.25,187.61c1.96,5.47-2.09,11.22-7.89,11.22h-33.2c-3.61,0-6.82-2.31-7.96-5.73l-7.95-23.86c-1.14-3.43-4.35-5.74-7.96-5.74h-60.21c-3.61,0-6.82,2.31-7.96,5.74l-7.95,23.86c-1.14,3.42-4.35,5.73-7.96,5.73h-34.37C1273.85,259.28,1269.79,253.49,1271.79,248.02Z"/></svg><svg class="lt" style="left:71.004%;top:20.970%;width:14.639%;height:76.816%;--s:0.36" viewBox="1478.30 52.83 239.45 208.18" aria-hidden="true" focusable="false"><path d="M1488.68,54.83h52.06c3.49,0,6.62,2.16,7.85,5.43l42.15,112.22c2.73,7.26,13.01,7.24,15.71-.04l41.53-112.14c1.21-3.29,4.35-5.47,7.85-5.47h51.54c4.62,0,8.38,3.75,8.38,8.38v187.42c0,4.63-3.76,8.38-8.38,8.38h-33.11c-4.63,0-8.38-3.75-8.38-8.38v-79.37c0-6.49-9-8.14-11.3-2.07l-32.05,84.42c-1.24,3.25-4.35,5.4-7.83,5.4h-32.85c-3.48,0-6.6-2.15-7.83-5.41l-32.55-85.85c-2.3-6.07-11.3-4.42-11.3,2.07v80.81c0,4.63-3.75,8.38-8.38,8.38h-33.11c-4.62,0-8.38-3.75-8.38-8.38V63.21C1480.3,58.58,1484.06,54.83,1488.68,54.83Z"/></svg><svg class="lt" style="left:86.653%;top:19.431%;width:13.224%;height:79.831%;--s:0.44" viewBox="1734.27 48.66 216.31 216.35" aria-hidden="true" focusable="false"><path d="M1842.57,50.66c-61.6,0-106.3,49.43-106.3,106.05s44.7,106.3,106.3,106.3c43.88,0,79.9-24.63,96.21-60.05,2.57-5.59-1.48-11.97-7.63-11.97h-36.96c-2.71,0-5.33,1.23-6.88,3.46-9.64,13.93-26.15,22.86-44.99,22.86-25.6,0-46.15-14.59-53.98-34.88-2.06-5.33,2.01-11.06,7.72-11.06h143.8c4.42,0,8.07-3.43,8.41-7.84C1952.9,103.38,1904.46,50.66,1842.57,50.66Z"/></svg><svg class="lt acc" style="left:62.793%;top:0.738%;width:2.937%;height:16.962%;--s:-0.10" viewBox="1344.00 -2.00 48.04 45.97" aria-hidden="true" focusable="false"><path d="M1364.67,0h16.97c5.63,0,9.66,5.43,8.04,10.81l-7.61,25.2c-1.07,3.54-4.33,5.96-8.03,5.96h-25.31l-2.73-.25,10.63-35.72C1357.69,2.44,1360.96,0,1364.67,0Z"/></svg></div>
 <div class="frame">
 <div class="hero-copy">
 <p class="kicker">A mobile photobooth</p>
@@ -450,6 +482,8 @@ const art = $('.fm-art'), disc = $('.disc');
 const road = $('.road'), roadVan = $('.road-van');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const near = (r, vh) => r.bottom > -200 && r.top < vh + 200;
+// browsers with scroll-driven animations run everything in CSS; the code below is the fallback
+const cssScroll = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
 let queued = false;
 const draw = () => {
   queued = false;
@@ -460,12 +494,11 @@ const draw = () => {
   }
   // hero: letters sink behind the card at different speeds; the accent pops up and tips
   if (hero && y < hero.offsetTop + hero.offsetHeight) {
-    const k = 1635.66 / word.getBoundingClientRect().width;
     for (const l of letters) {
-      const s = parseFloat(l.dataset.s);
+      const s = parseFloat(l.style.getPropertyValue('--s'));
       l.style.transform = l.classList.contains('acc')
-        ? `translate(${(y * 0.05 * k).toFixed(1)}px,${(y * s * k).toFixed(1)}px) rotate(${(y * 0.04).toFixed(2)}deg)`
-        : `translate(0,${(y * s * k).toFixed(1)}px)`;
+        ? `translate3d(${(y * 0.05).toFixed(1)}px,${(y * s).toFixed(1)}px,0) rotate(${(y * 0.04).toFixed(2)}deg)`
+        : `translate3d(0,${(y * s).toFixed(1)}px,0)`;
     }
   }
   // hero van: rolls in from the left and parks in the middle (phones, or whenever it starts below the fold)
@@ -523,10 +556,12 @@ if (fades.length && 'IntersectionObserver' in window && !reduce.matches) {
   fades.forEach((img) => { img.classList.add('fade'); fadeIO.observe(img); });
 }
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-addEventListener('scroll', queue, { passive: true });
-addEventListener('resize', queue);
-if (reduce.addEventListener) reduce.addEventListener('change', queue);
-queue();
+if (!cssScroll) {
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  if (reduce.addEventListener) reduce.addEventListener('change', queue);
+  queue();
+}
 }
 </script>
 </body>
