@@ -238,6 +238,12 @@ textarea{resize:vertical;min-height:120px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cursor:pointer}
 .fine{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+form .btn[disabled]{cursor:progress;opacity:.85}
+form .btn.is-sending::after{content:"";width:15px;height:15px;margin-left:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){form .btn.is-sending::after{animation:none}}
+.sending{margin:0;align-self:center;font-size:15px;font-weight:600;color:var(--muted)}
+.sending:empty{display:none}
 /* footer */
 .site-footer{border-top:2px solid var(--ink)}
 .foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;padding-block:40px 20px}
@@ -451,6 +457,7 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 <label>Hours needed<input type="number" name="hours" min="1" step="0.5" inputmode="decimal"></label>
 <label class="full">Anything else?<textarea name="notes" rows="4"></textarea></label>
 <button class="btn btn-ink" type="submit">Send inquiry</button>
+<p class="sending" role="status" aria-live="polite"></p>
 <p class="fine">We only use your details to reply to your inquiry.</p>
 </form>
 </div>
@@ -475,7 +482,27 @@ form .btn{justify-self:start;font-size:17px;padding:15px 30px;min-height:48px;cu
 {
 const form = document.getElementById('quote-form');
 if (form) {
-  form.addEventListener('submit', () => {
+  const send = form.querySelector('button[type="submit"]'), note = form.querySelector('.sending'), label = send.textContent;
+  let stuck;
+  const reset = () => {
+    delete form.dataset.sending; clearTimeout(stuck);
+    send.disabled = false; send.classList.remove('is-sending'); send.textContent = label;
+    form.removeAttribute('aria-busy'); note.textContent = '';
+  };
+  form.addEventListener('submit', (e) => {
+    // the form service can take a few seconds to answer: ignore extra clicks so each inquiry is sent once
+    if (form.dataset.sending) { e.preventDefault(); return; }
+    form.dataset.sending = '1';
+    setTimeout(() => {
+      send.disabled = true; send.classList.add('is-sending'); send.textContent = 'Sending…';
+      form.setAttribute('aria-busy', 'true');
+      note.textContent = 'Sending your inquiry. This can take a few seconds.';
+    }, 0);
+    // if the connection drops and nothing happens, let them try again
+    stuck = setTimeout(() => {
+      reset();
+      note.textContent = 'This is taking longer than usual. Check your connection and try again, or email smile@fotomame.com.';
+    }, 30000);
     const val = (n) => (form.elements[n] && form.elements[n].value ? form.elements[n].value.trim() : '');
     const parts = [val('name') || 'Website visitor', val('event_type')];
     const d = val('event_date');
@@ -485,6 +512,8 @@ if (form) {
     }
     form.elements['_subject'].value = 'New FotoMáme inquiry: ' + parts.filter(Boolean).join(' · ');
   });
+  // coming back with the Back button shows the form ready to use again
+  addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
 }
 }
 </script>
